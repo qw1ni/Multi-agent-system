@@ -133,8 +133,8 @@ const AdminTableRow = (props) => {
             <TableRow>
                 <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={7}>
                     <Collapse in={open || isEditing} timeout="auto" unmountOnExit>
-                        <Box sx={{ margin: 2, padding: 2, bgcolor: '#fdfdfd', borderRadius: '8px', border: '1px solid #e0e0e0' }}>
-                            <Typography variant="subtitle2" gutterBottom component="div" sx={{ color: '#0056b3', fontWeight: 'bold' }}>
+                        <Box sx={{ margin: 2, padding: 2, bgcolor: 'var(--surface)', borderRadius: '8px', border: '1px solid #e0e0e0' }}>
+                            <Typography variant="subtitle2" gutterBottom component="div" sx={{ color: 'var(--accent)', fontWeight: 'bold' }}>
                                 Дополнительная информация о пользователе:
                             </Typography>
 

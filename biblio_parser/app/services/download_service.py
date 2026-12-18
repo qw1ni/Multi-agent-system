@@ -14,6 +14,11 @@ logger = logging.getLogger(__name__)
 # Общий на процесс: DownloadService создаётся заново на каждый запрос
 _stop_event = threading.Event()
 
+# Библиотека БРУ не выдерживает очередь без пауз: в прошлый запуск сайт перестал отвечать.
+PAUSE_OK = float(os.getenv("DOWNLOAD_PAUSE", "5"))
+PAUSE_FAIL = float(os.getenv("DOWNLOAD_FAIL_PAUSE", "30"))
+MAX_FAIL_STREAK = int(os.getenv("DOWNLOAD_MAX_FAIL_STREAK", "5"))
+
 
 class DownloadStopped(Exception):
     pass
@@ -122,14 +127,20 @@ class DownloadService:
             self._log("Нет материалов с file_link для выбранных разделов")
             return
 
-        self._log(f"Найдено материалов для скачивания: {total}")
+        self._log(
+            f"Найдено материалов для скачивания: {total}. "
+            f"Пауза между файлами {PAUSE_OK:g} с. "
+            f"После ошибки жду {PAUSE_FAIL:g} с и останавливаюсь, "
+            f"если отказов подряд станет {MAX_FAIL_STREAK}."
+        )
         downloaded = 0
         skipped = 0
         failed = 0
+        fail_streak = 0
 
-        def log_stopped(done: int):
+        def log_stopped(done: int, reason: str = "пользователем"):
             self._log(
-                f"Скачивание остановлено пользователем на {done}/{total}. "
+                f"Скачивание остановлено {reason} на {done}/{total}. "
                 f"Новых: {downloaded}, уже были: {skipped}, ошибок: {failed}",
                 "WARNING",
             )
@@ -165,10 +176,14 @@ class DownloadService:
                                     out.write(chunk)
                     partial.replace(target)
                     downloaded += 1
+                    fail_streak = 0
                     if limit and downloaded >= int(limit):
                         self._log(
                             f"Порция скачана: {downloaded} новых файлов. Остальное не трогаю."
                         )
+                        return
+                    if _stop_event.wait(PAUSE_OK):
+                        log_stopped(index)
                         return
                 except DownloadStopped:
                     partial.unlink(missing_ok=True)
@@ -176,8 +191,18 @@ class DownloadService:
                     return
                 except Exception as e:
                     failed += 1
+                    fail_streak += 1
                     logger.error(f"Ошибка скачивания id={material_id}: {e}")
                     partial.unlink(missing_ok=True)
+                    if fail_streak >= MAX_FAIL_STREAK:
+                        log_stopped(
+                            index,
+                            f"после {fail_streak} отказов подряд, чтобы не положить сайт",
+                        )
+                        return
+                    if _stop_event.wait(PAUSE_FAIL):
+                        log_stopped(index)
+                        return
 
             if index % 25 == 0 or index == total:
                 self._log(

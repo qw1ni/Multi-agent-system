@@ -1,11 +1,14 @@
 import React from 'react';
 import { Pie } from 'react-chartjs-2';
+import { cssVar, useColorMode } from '../../styles/ColorMode';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, Title } from 'chart.js';
 
 ChartJS.register(ArcElement, Tooltip, Legend, Title, ChartDataLabels);
 
 const PieChart = ({ chartData, startYear, endYear, title }) => {
+  const { mode } = useColorMode();
+  const ink = cssVar('--heading', '#111827');
   const options = {
     responsive: true,
     maintainAspectRatio: false,
@@ -14,12 +17,14 @@ const PieChart = ({ chartData, startYear, endYear, title }) => {
         position: 'right',
         labels: {
           boxWidth: 20,
-          font: { size: 16 }
+          font: { size: 16 },
+          color: ink
         }
       },
       title: {
         display: true,
         text: title,
+        color: ink,
         font: { size: 14, weight: 'bold' }
       },
       datalabels: {
@@ -43,7 +48,7 @@ const PieChart = ({ chartData, startYear, endYear, title }) => {
     },
   };
 
-  return <Pie data={chartData} options={options} />;
+  return <Pie key={mode} data={chartData} options={options} />;
 };
 
 export default PieChart;

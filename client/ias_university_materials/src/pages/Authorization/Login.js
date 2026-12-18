@@ -18,6 +18,7 @@ import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import LockIcon from '@mui/icons-material/Lock';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
 
 const validationSchema = Yup.object({
     identifier: Yup.string()
@@ -36,7 +37,11 @@ const Login = () => {
     const handleClickShowPassword = () => setShowPassword((show) => !show);
 
     useEffect(() => {
+        const mode = localStorage.getItem('ias-color-mode');
         localStorage.clear();
+        if (mode === 'dark' || mode === 'light') {
+            localStorage.setItem('ias-color-mode', mode);
+        }
     }, []);
 
     const formik = useFormik({
@@ -93,8 +98,11 @@ const Login = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            bgcolor: '#f4f6f8'
+            bgcolor: 'var(--page)'
         }}>
+            <Box sx={{ position: 'fixed', top: 12, right: 12 }}>
+                <ThemeToggle />
+            </Box>
             <Paper
                 elevation={3}
                 component="form"
@@ -109,7 +117,7 @@ const Login = () => {
                     bgcolor: 'background.paper'
                 }}
             >
-                <Typography variant="h5" sx={{ mb: 1, fontWeight: 'bold', color: '#0056b3' }}>
+                <Typography variant="h5" sx={{ mb: 1, fontWeight: 'bold', color: 'var(--accent)' }}>
                     Вход в систему
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -182,12 +190,12 @@ const Login = () => {
                         mt: 4,
                         mb: 1,
                         py: 1.2,
-                        bgcolor: '#0056b3',
+                        bgcolor: 'var(--accent)',
                         borderRadius: '8px',
                         textTransform: 'none',
                         fontSize: '1rem',
                         fontWeight: 'bold',
-                        '&:hover': { bgcolor: '#004494' }
+                        '&:hover': { bgcolor: 'var(--accent-hover)' }
                     }}
                 >
                     Войти

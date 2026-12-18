@@ -12,6 +12,7 @@ import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
 import MaterialCard from '../components/MaterialCard/MaterialCard';
+import DocumentCardPanel from '../components/DocumentCard/DocumentCardPanel';
 import materialService from '../services/materialService';
 
 const PassportRow = ({ label, value }) => (
@@ -53,6 +54,7 @@ const MaterialDetailPage = () => {
     const navigate = useNavigate();
     const { id } = useParams();
     const [material, setMaterial] = useState(null);
+    const [documentCard, setDocumentCard] = useState(null);
     const [similarMaterials, setSimilarMaterials] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -64,6 +66,7 @@ const MaterialDetailPage = () => {
             try {
                 currentMaterial = await materialService.getFullMaterialInfo(id);
                 setMaterial(currentMaterial);
+                materialService.getDocumentCard(id).then(setDocumentCard).catch(() => setDocumentCard(null));
             } catch (error) {
                 if (error.response) {
                     if (error.response.status === 403) { navigate('/403', { replace: true }); return; }
@@ -124,7 +127,7 @@ const MaterialDetailPage = () => {
     if (!material) return <Typography align="center">Материал не найден</Typography>;
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: 'var(--surface-muted)' }}>
             <Header />
             <Container maxWidth="lg" sx={{ py: 4, flex: 1 }}>
                 <Box sx={{
@@ -149,16 +152,16 @@ const MaterialDetailPage = () => {
                                 {material.facultyName} → {material.departmentName} → методическая рекомендация
                             </Typography>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-                                <Typography variant="h4" component="h1" sx={{ fontWeight: 800, color: '#1a202c', lineHeight: 1.3, mb: 1 }}>
+                                <Typography variant="h4" component="h1" sx={{ fontWeight: 800, color: 'var(--heading)', lineHeight: 1.3, mb: 1 }}>
                                     {material.title}
                                 </Typography>
                                 <IconButton
                                     onClick={() => navigate(-1)}
                                     size="small"
                                     sx={{
-                                        color: '#0056b3',
-                                        bgcolor: '#f0f4f8',
-                                        '&:hover': { bgcolor: '#e2e8f0' },
+                                        color: 'var(--accent)',
+                                        bgcolor: 'var(--chip)',
+                                        '&:hover': { bgcolor: 'var(--line)' },
                                         borderRadius: 2,
                                         p: 0.8
                                     }}
@@ -185,13 +188,15 @@ const MaterialDetailPage = () => {
 
                             <Divider sx={{ my: 3 }} />
 
+                            <DocumentCardPanel card={documentCard} />
+
                             {material.citation && (
-                                <Box sx={{ mb: 4, p: 2.5, bgcolor: '#f0f4f8', borderRadius: 2, borderLeft: '4px solid #0056b3', position: 'relative' }}>
-                                    <FormatQuoteIcon sx={{ position: 'absolute', right: 12, top: 12, color: '#d0dbe5', fontSize: 40 }} />
+                                <Box sx={{ mb: 4, p: 2.5, bgcolor: 'var(--chip)', borderRadius: 2, borderLeft: '4px solid var(--accent)', position: 'relative' }}>
+                                    <FormatQuoteIcon sx={{ position: 'absolute', right: 12, top: 12, color: 'var(--line)', fontSize: 40 }} />
                                     <Typography variant="subtitle2" color="primary" sx={{ fontWeight: 'bold', mb: 1 }}>
                                         Библиографическое описание для цитирования:
                                     </Typography>
-                                    <Typography variant="body2" sx={{ color: '#334155', fontStyle: 'italic', pr: 4, lineHeight: 1.6 }}>
+                                    <Typography variant="body2" sx={{ color: 'var(--muted)', fontStyle: 'italic', pr: 4, lineHeight: 1.6 }}>
                                         {material.citation}
                                     </Typography>
                                 </Box>
@@ -208,7 +213,7 @@ const MaterialDetailPage = () => {
                                                 key={idx}
                                                 icon={<MenuBookIcon size="small" />}
                                                 label={`${s.spec_code} — ${s.spec_name}`}
-                                                sx={{ bgcolor: '#fff', border: '1px solid #cbd5e1', color: '#334155', p: 0.5 }}
+                                                sx={{ bgcolor: 'var(--surface)', border: '1px solid #cbd5e1', color: 'var(--muted)', p: 0.5 }}
                                             />
                                         ))}
                                     </Stack>
@@ -225,7 +230,7 @@ const MaterialDetailPage = () => {
                                             <Chip
                                                 key={idx}
                                                 label={k.word}
-                                                sx={{ bgcolor: '#f1f5f9', '&:hover': { bgcolor: '#e2e8f0' }, color: '#475569', fontWeight: 500 }}
+                                                sx={{ bgcolor: 'var(--chip)', '&:hover': { bgcolor: 'var(--line)' }, color: 'var(--muted)', fontWeight: 500 }}
                                             />
                                         ))}
                                     </Stack>
@@ -241,7 +246,7 @@ const MaterialDetailPage = () => {
                                         startIcon={<OpenInNewIcon />}
                                         href={material.uri}
                                         target="_blank"
-                                        sx={{ bgcolor: '#0056b3', '&:hover': { bgcolor: '#004394' }, textTransform: 'none', px: 3, py: 1.2, borderRadius: 2, fontWeight: 'bold' }}
+                                        sx={{ bgcolor: 'var(--accent)', '&:hover': { bgcolor: 'var(--accent-hover)' }, textTransform: 'none', px: 3, py: 1.2, borderRadius: 2, fontWeight: 'bold' }}
                                     >
                                         В электронную библиотеку
                                     </Button>
@@ -261,7 +266,7 @@ const MaterialDetailPage = () => {
                     </Box>
 
                     <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 35%', lg: '1 1 32%' } }}>
-                        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: '1px solid #eef2f6', bgcolor: '#fff' }}>
+                        <Paper elevation={0} sx={{ p: 3, borderRadius: 3, border: '1px solid #eef2f6', bgcolor: 'var(--surface)' }}>
                             <Typography variant="subtitle2" color="text.secondary" sx={{ fontWeight: 'bold', textTransform: 'uppercase', tracking: 1, mb: 2 }}>
                                 Характеристики издания
                             </Typography>
@@ -283,7 +288,7 @@ const MaterialDetailPage = () => {
 
                 {similarMaterials.length > 0 && (
                     <Box sx={{ mt: 6 }}>
-                        <Typography variant="h5" sx={{ mb: 3, fontWeight: 'bold', color: '#1a202c' }}>
+                        <Typography variant="h5" sx={{ mb: 3, fontWeight: 'bold', color: 'var(--heading)' }}>
                             Похожие материалы
                         </Typography>
                         <Box sx={{

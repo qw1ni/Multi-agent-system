@@ -83,8 +83,8 @@ const AgentChatWidget = () => {
                         right: 24,
                         bottom: 24,
                         zIndex: 1400,
-                        bgcolor: '#0056b3',
-                        '&:hover': { bgcolor: '#004494' },
+                        bgcolor: 'var(--accent)',
+                        '&:hover': { bgcolor: 'var(--accent-hover)' },
                     }}
                     aria-label="Открыть чат с агентом"
                 >
@@ -112,7 +112,7 @@ const AgentChatWidget = () => {
                         sx={{
                             px: 2,
                             py: 1.25,
-                            bgcolor: '#0056b3',
+                            bgcolor: 'var(--accent)',
                             color: '#fff',
                             display: 'flex',
                             alignItems: 'center',
@@ -153,7 +153,7 @@ const AgentChatWidget = () => {
                             overflowY: 'auto',
                             px: 1.5,
                             py: 1,
-                            bgcolor: '#f7f9fc',
+                            bgcolor: 'var(--surface-muted)',
                         }}
                     >
                         {messages.map((msg, idx) => (
@@ -171,7 +171,7 @@ const AgentChatWidget = () => {
                                         px: 1.25,
                                         py: 1,
                                         borderRadius: 2,
-                                        bgcolor: msg.role === 'user' ? '#0056b3' : '#fff',
+                                        bgcolor: msg.role === 'user' ? 'var(--accent)' : '#fff',
                                         color: msg.role === 'user' ? '#fff' : 'text.primary',
                                         border: msg.role === 'user' ? 'none' : '1px solid #e3e8ef',
                                         whiteSpace: 'pre-wrap',
@@ -200,7 +200,7 @@ const AgentChatWidget = () => {
                             borderTop: '1px solid #e3e8ef',
                             display: 'flex',
                             gap: 1,
-                            bgcolor: '#fff',
+                            bgcolor: 'var(--surface)',
                         }}
                     >
                         <TextField
@@ -215,7 +215,7 @@ const AgentChatWidget = () => {
                             type="submit"
                             color="primary"
                             disabled={loading || !input.trim()}
-                            sx={{ bgcolor: '#0056b3', color: '#fff', '&:hover': { bgcolor: '#004494' }, borderRadius: 2 }}
+                            sx={{ bgcolor: 'var(--accent)', color: '#fff', '&:hover': { bgcolor: 'var(--accent-hover)' }, borderRadius: 2 }}
                         >
                             <SendIcon fontSize="small" />
                         </IconButton>

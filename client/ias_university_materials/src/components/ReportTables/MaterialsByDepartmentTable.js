@@ -21,7 +21,7 @@ const MaterialsByDepartment = ({ data }) => {
         <TableContainer component={Paper} variant="outlined" sx={{ mb: 4 }}>
             <Table size="small" aria-label="отчет по материалам кафедры">
                 <TableHead>
-                    <TableRow sx={{ backgroundColor: '#eeeeee' }}>
+                    <TableRow sx={{ backgroundColor: 'var(--surface-muted)' }}>
                         <TableCell
                             align="center"
                             sx={{ fontWeight: 'bold', borderRight: '1px solid rgba(224, 224, 224, 1)', width: '50px' }}
@@ -51,14 +51,14 @@ const MaterialsByDepartment = ({ data }) => {
                     {Object.entries(data).map(([year, materials]) => (
                         <React.Fragment key={year}>
 
-                            <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+                            <TableRow sx={{ backgroundColor: 'var(--surface-muted)' }}>
                                 <TableCell sx={{ borderRight: '1px solid rgba(224, 224, 224, 1)' }} />
                                 <TableCell
                                     colSpan={4}
                                     sx={{
                                         fontWeight: 'bold',
                                         fontStyle: 'italic',
-                                        backgroundColor: '#fafafa'
+                                        backgroundColor: 'var(--surface-muted)'
                                     }}
                                 >
                                     {year === 'Год не указан' ? year : `${year} год`}

@@ -12,6 +12,7 @@ import Logo from '../../assets/logo/BRU_3.png';
 import { ROLES } from '../../constants/roles'; 
 import authService from '../../services/authService'; 
 import UserModal from '../Modal/UserModal';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -89,7 +90,7 @@ const Header = () => {
         ))}
       </List>
       
-      <Box sx={{ mt: 2 }}>
+      <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
         {user ? (
           <Button 
             variant="contained" 
@@ -108,6 +109,7 @@ const Header = () => {
             Войти
           </Button>
         )}
+        <ThemeToggle />
       </Box>
     </Box>
   );
@@ -158,6 +160,7 @@ const Header = () => {
                   Войти
                 </Button>
               )}
+              <ThemeToggle onBar />
 
               <IconButton color="inherit" onClick={handleDrawerToggle} sx={{ display: { md: 'none' } }}>
                 <MenuIcon fontSize="large" />

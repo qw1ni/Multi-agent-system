@@ -23,8 +23,11 @@ const app = express()
 
 const server = http.createServer(app);
 
+const domain = (process.env.DOMAIN || 'http://localhost:3000').trim();
+
 const corsOptions = {
-    origin: (process.env.DOMAIN || 'http://localhost:3000').trim(),
+    // '*' — отражать Origin запроса (сайт открыт по любому адресу в локальной сети)
+    origin: domain === '*' ? true : domain,
     credentials: true,
     optionsSuccessStatus: 200
 };

@@ -1,8 +1,10 @@
 import React from 'react';
 import { Box, Container, Typography, Link } from '@mui/material';
+import { useColorMode } from '../../styles/ColorMode';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { mode } = useColorMode();
 
   const styles = {
     columnTitle: {
@@ -36,7 +38,7 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
-        bgcolor: 'primary.main',
+        bgcolor: mode === 'dark' ? '#1c1c1f' : 'primary.main',
         color: 'white',
         py: 5,
         px: 2,

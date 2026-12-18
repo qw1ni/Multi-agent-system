@@ -23,12 +23,12 @@ const SpecialtyDisciplinesWithMaterialsTable = ({ data }) => {
 
     return (
         <Box sx={{ mt: 2 }}>
-            <Paper variant="outlined" sx={{ p: 2, mb: 3, backgroundColor: '#f5f7fa' }}>
+            <Paper variant="outlined" sx={{ p: 2, mb: 3, backgroundColor: 'var(--surface-muted)' }}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }}>
-                    Шифр специальности: <span style={{ color: '#1976d2' }}>{data.specCode}</span>
+                    Шифр специальности: <span style={{ color: 'var(--accent)' }}>{data.specCode}</span>
                 </Typography>
                 <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }}>
-                    Название направления: <span style={{ color: '#1976d2' }}>{data.specName}</span>
+                    Название направления: <span style={{ color: 'var(--accent)' }}>{data.specName}</span>
                 </Typography>
                 <Typography variant="body2" color="textSecondary" sx={{ mt: 0.5 }}>
                     Всего найдено материалов: {data.totalMaterials}

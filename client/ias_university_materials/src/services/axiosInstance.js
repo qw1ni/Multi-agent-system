@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+const pageServerOrigin = `${window.location.protocol}//${window.location.hostname}:5001`;
+
+export const socketUrl = process.env.REACT_APP_SOCKET_URL || pageServerOrigin;
+
 export const axiosInstance = axios.create({
-  baseURL: process.env.REACT_APP_API_URL,
+  baseURL: process.env.REACT_APP_API_URL || `${pageServerOrigin}/api`,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',

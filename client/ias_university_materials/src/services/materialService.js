@@ -37,6 +37,11 @@ const materialService = {
         }
     },
 
+    getDocumentCard: async (id) => {
+        const response = await axiosInstance.get(`/materials/${id}/card`);
+        return response.data;
+    },
+
     getRecentMaterials: async () => {
         try {
             const response = await axiosInstance.get('/materials/recent');

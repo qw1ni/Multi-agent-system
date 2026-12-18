@@ -16,4 +16,38 @@ code {
 
 :root {
   --color-footer-header-section: #0056b3;
+  --accent: #0056b3;
+  --accent-hover: #004494;
+  --accent-soft: #e6f0fa;
+  --accent-soft-hover: #d2e5f7;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --surface-muted: #f8f9fa;
+  --chip: #f0f4f8;
+  --line: #e0e0e0;
+  --heading: #1a202c;
+  --muted: #475569;
+  --note: #fff3e0;
+  --note-line: #ffe0b2;
+  --danger-soft: #fff5f5;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-footer-header-section: #9d8ed4;
+  --accent: #9d8ed4;
+  --accent-hover: #c4b8ef;
+  --accent-soft: #2a2836;
+  --accent-soft-hover: #343246;
+  --page: #141416;
+  --surface: #1e1e22;
+  --surface-muted: #26262b;
+  --chip: #2c2c32;
+  --line: rgba(255, 255, 255, 0.12);
+  --heading: #f3f3f5;
+  --muted: #a1a1aa;
+  --note: #2c2824;
+  --note-line: #5a5048;
+  --danger-soft: #2e2428;
+  color-scheme: dark;
 }

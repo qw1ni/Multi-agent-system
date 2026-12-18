@@ -7,7 +7,7 @@ const SpecialtyTable = ({ data, startYear, endYear }) => {
   return (
     <TableContainer component={Paper} variant="outlined">
       <Table>
-        <TableHead sx={{ backgroundColor: '#f5f5f5' }}>
+        <TableHead sx={{ backgroundColor: 'var(--surface-muted)' }}>
           <TableRow>
             <TableCell sx={{ fontWeight: 'bold' }}>Код и наименование специальности</TableCell>
             {years.map(year => (

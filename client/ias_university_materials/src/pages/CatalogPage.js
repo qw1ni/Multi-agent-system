@@ -31,7 +31,8 @@ const CatalogPage = () => {
         department: userRole === ROLES.DEPARTMENT ? storedUser?.departmentId || '' : '',
         author: '',
         yearFrom: '',
-        yearTo: ''
+        yearTo: '',
+        documentType: ''
     });
 
     const [faculties, setFaculties] = useState([]);
@@ -116,6 +117,7 @@ const CatalogPage = () => {
             authorId: filters.author?.id || undefined,
             yearFrom: filters.yearFrom || undefined,
             yearTo: filters.yearTo || undefined,
+            documentType: filters.documentType || undefined,
         };
 
         if (filters.search.trim() && searchedIds.length > 0) {
@@ -143,7 +145,8 @@ const CatalogPage = () => {
             department: isDepSec ? storedUser?.departmentId || '' : '',
             author: null,
             yearFrom: '',
-            yearTo: ''
+            yearTo: '',
+            documentType: ''
         };
 
         setFilters(defaultFilters);
@@ -210,6 +213,7 @@ const CatalogPage = () => {
                 authorId: filters.author?.id || undefined,
                 yearFrom: filters.yearFrom || undefined,
                 yearTo: filters.yearTo || undefined,
+                documentType: filters.documentType || undefined,
             });
 
             setPage(1);
@@ -240,11 +244,17 @@ const CatalogPage = () => {
                     Каталог материалов
                 </Typography>
 
-                <Paper sx={{ p: 3, mb: 4, bgcolor: '#fff', borderRadius: '8px' }} elevation={0} variant="outlined">
+                <Paper sx={{ p: 3, mb: 4, bgcolor: 'var(--surface)', borderRadius: '8px' }} elevation={0} variant="outlined">
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
 
                         <Box sx={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-                            <Box sx={{
+                            <Box
+                                component="form"
+                                onSubmit={(event) => {
+                                    event.preventDefault();
+                                    handleSearchClick();
+                                }}
+                                sx={{
                                 width: { xs: '100%', md: '70%' },
                                 display: 'flex',
                                 gap: 1
@@ -255,23 +265,35 @@ const CatalogPage = () => {
                                     name="search"
                                     value={filters.search}
                                     onChange={handleChange}
+                                    slotProps={{
+                                        htmlInput: {
+                                            onKeyDown: (event) => {
+                                                const key = event.key || '';
+                                                const code = event.code || '';
+                                                if (key === 'Enter' || key === 'Return' || code === 'Enter' || code === 'NumpadEnter') {
+                                                    event.preventDefault();
+                                                    event.currentTarget.form?.requestSubmit();
+                                                }
+                                            },
+                                        },
+                                    }}
                                     sx={{
                                         '& .MuiOutlinedInput-root': {
                                             borderRadius: '12px 0 0 12px',
-                                            bgcolor: '#f8f9fa'
+                                            bgcolor: 'var(--surface-muted)'
                                         }
                                     }}
                                 />
                                 <Button
+                                    type="submit"
                                     variant="contained"
                                     disabled={isSearching}
-                                    onClick={handleSearchClick}
                                     sx={{
                                         borderRadius: '0 12px 12px 0',
                                         px: 4,
-                                        bgcolor: '#0056b3',
+                                        bgcolor: 'var(--accent)',
                                         boxShadow: 'none',
-                                        '&:hover': { bgcolor: '#004494' }
+                                        '&:hover': { bgcolor: 'var(--accent-hover)' }
                                     }}
                                 >
                                     {isSearching ? 'Поиск...' : 'Найти'}
@@ -312,6 +334,16 @@ const CatalogPage = () => {
                                     </Select>
                                 </FormControl>
 
+                                <FormControl size="small">
+                                    <InputLabel>Вид издания</InputLabel>
+                                    <Select name="documentType" value={filters.documentType} label="Вид издания" onChange={handleChange}>
+                                        <MenuItem value="">Все виды</MenuItem>
+                                        <MenuItem value="mu">Методические указания</MenuItem>
+                                        <MenuItem value="rp">Рабочая программа</MenuItem>
+                                        <MenuItem value="fos">Фонд оценочных средств</MenuItem>
+                                    </Select>
+                                </FormControl>
+
                                 <AuthorAutocomplete
                                     value={filters.author}
                                     onChange={(val) => setFilters(prev => ({ ...prev, author: val }))}
@@ -346,7 +378,7 @@ const CatalogPage = () => {
                                 </Button>
                                 <Button
                                     variant="contained"
-                                    sx={{ bgcolor: '#0056b3', height: '40px', px: 4, textTransform: 'none' }}
+                                    sx={{ bgcolor: 'var(--accent)', height: '40px', px: 4, textTransform: 'none' }}
                                     onClick={handleApplyFilters}
                                 >
                                     Применить фильтры

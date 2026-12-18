@@ -113,7 +113,7 @@ const RagPlaygroundPage = () => {
     <>
       <Header />
       <Container maxWidth="md" sx={{ mt: 4, mb: 6 }}>
-        <Typography variant="h5" sx={{ color: '#0056b3', fontWeight: 'bold', mb: 1 }}>
+        <Typography variant="h5" sx={{ color: 'var(--accent)', fontWeight: 'bold', mb: 1 }}>
           Семантический поиск MiniLM
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -176,7 +176,7 @@ const RagPlaygroundPage = () => {
           />
           <Button
             variant="contained"
-            sx={{ mt: 2, bgcolor: '#0056b3' }}
+            sx={{ mt: 2, bgcolor: 'var(--accent)' }}
             disabled={query.trim().length < 3 || busy}
             onClick={handleSearch}
           >
@@ -186,8 +186,8 @@ const RagPlaygroundPage = () => {
         </Paper>
 
         {answer && (
-          <Paper sx={{ p: 3, mt: 3, borderRadius: '12px', bgcolor: '#f7fbff' }}>
-            <Typography variant="subtitle2" sx={{ color: '#0056b3', mb: 1 }}>
+          <Paper sx={{ p: 3, mt: 3, borderRadius: '12px', bgcolor: 'var(--surface-muted)' }}>
+            <Typography variant="subtitle2" sx={{ color: 'var(--accent)', mb: 1 }}>
               Ответ модели{provider ? ` (${provider})` : ''}
             </Typography>
             <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>{answer}</Typography>

@@ -36,3 +36,6 @@ coursework/
 
 # Prisma / misc
 **/.prisma/
+
+# Python wheels for the Docker image (pip download)
+docker/wheels/

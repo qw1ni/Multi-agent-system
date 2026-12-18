@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useNavigate } from 'react-router-dom';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
 import {
     TextField,
     Button,
@@ -156,9 +157,12 @@ const Registration = () => {
             justifyContent: 'center',
             alignItems: 'center',
             minHeight: 'calc(100vh - 70px)',
-            bgcolor: '#f5f7fa',
+            bgcolor: 'var(--surface-muted)',
             p: 2
         }}>
+            <Box sx={{ position: 'fixed', top: 12, right: 12 }}>
+                <ThemeToggle />
+            </Box>
             <Box
                 component="form"
                 onSubmit={formik.handleSubmit}
@@ -166,14 +170,14 @@ const Registration = () => {
                 sx={{
                     width: '100%',
                     maxWidth: '28rem',
-                    backgroundColor: 'white',
+                    backgroundColor: 'var(--surface)',
                     padding: '35px',
                     borderRadius: '20px',
                     boxShadow: '0px 10px 30px rgba(0, 0, 0, 0.05)',
                     textAlign: 'center'
                 }}
             >
-                <Typography variant="h5" sx={{ fontWeight: 700, mb: 3, color: '#0052a1' }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, mb: 3, color: 'var(--accent)' }}>
                     Регистрация нового пользователя
                 </Typography>
 
@@ -285,7 +289,7 @@ const Registration = () => {
                     variant="contained"
                     color="primary"
                     fullWidth
-                    sx={{ mt: 3, mb: 1, p: 1.2, textTransform: 'none', fontWeight: 'bold', fontSize: '1rem', bgcolor: '#0052a1' }}
+                    sx={{ mt: 3, mb: 1, p: 1.2, textTransform: 'none', fontWeight: 'bold', fontSize: '1rem', bgcolor: 'var(--accent)' }}
                 >
                     Зарегистрировать пользователя
                 </Button>

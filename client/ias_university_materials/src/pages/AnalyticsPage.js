@@ -18,8 +18,12 @@ import BarChart from '../components/Charts/BarChart';
 import { ROLES } from '../constants/roles';
 import FacultyAutocomplete from '../components/Autocomplete/FacultyAutocomplete';
 import DepartmentAutoComplete from '../components/Autocomplete/DepartmentAutocomplete';
+import { chartAccent, useColorMode } from '../styles/ColorMode';
 
 const AnalyticsPage = () => {
+    const { mode } = useColorMode();
+    const accent = useMemo(() => chartAccent(mode), [mode]);
+    const sliceBorder = mode === 'dark' ? '#1e1e22' : '#ffffff';
     const currentYear = new Date().getFullYear();
 
     const vizOptions = [
@@ -268,13 +272,13 @@ const AnalyticsPage = () => {
                     backgroundColor: filteredData.map((_, i) =>
                         `hsl(${(i * (360 / filteredData.length)) % 360}, 65%, 55%)`
                     ),
-                    borderColor: '#fff',
+                    borderColor: sliceBorder,
                     borderWidth: 2,
                 }
             ],
             totalSum
         };
-    }, [vizType, reportData]);
+    }, [vizType, reportData, accent, sliceBorder]);
 
     const departmentsPieChartData = useMemo(() => {
 
@@ -302,13 +306,13 @@ const AnalyticsPage = () => {
                     backgroundColor: faculty.departments.map((_, i) =>
                         `hsl(${(i * (360 / faculty.departments.length)) % 360}, 65%, 55%)`
                     ),
-                    borderColor: '#fff',
+                    borderColor: sliceBorder,
                     borderWidth: 2,
                 }
             ]
         };
 
-    }, [vizType, reportData, selectedFaculty]);
+    }, [vizType, reportData, selectedFaculty, accent, sliceBorder]);
 
     const barChartData = useMemo(() => {
         console.log(reportData)
@@ -325,14 +329,14 @@ const AnalyticsPage = () => {
             datasets: [{
                 label: 'Количество материалов',
                 data: reportData.map(d => d.materialsCount || d.count),
-                backgroundColor: 'rgba(0, 86, 179, 0.7)',
-                borderColor: '#0056b3',
+                backgroundColor: accent.fill,
+                borderColor: accent.stroke,
                 borderWidth: 1,
                 borderRadius: 4,
                 maxBarThickness: 60,
             }]
         };
-    }, [reportData]);
+    }, [reportData, accent]);
 
     const facultyDepartmentsBarData = useMemo(() => {
         const labels = [];
@@ -363,8 +367,8 @@ const AnalyticsPage = () => {
                 {
                     label: 'Количество материалов за период',
                     data: dataValues,
-                    backgroundColor: 'rgba(59, 130, 246, 0.75)',
-                    borderColor: '#1d4ed8',
+                    backgroundColor: accent.fill,
+                    borderColor: accent.stroke,
                     borderWidth: 1,
                     borderRadius: 4,
                     barPercentage: 0.6,
@@ -372,7 +376,7 @@ const AnalyticsPage = () => {
                 }
             ]
         };
-    }, [reportData, startYear, endYear]);
+    }, [reportData, startYear, endYear, accent, sliceBorder]);
 
     const facultiesBarChartData = useMemo(() => {
         if (vizType !== 'faculties_activity') return null;
@@ -385,14 +389,14 @@ const AnalyticsPage = () => {
                 {
                     label: 'Количество материалов',
                     data: filteredData.map(f => f.total),
-                    backgroundColor: 'rgba(0, 86, 179, 0.7)',
-                    borderColor: '#0056b3',
+                    backgroundColor: accent.fill,
+                    borderColor: accent.stroke,
                     borderWidth: 1,
                     borderRadius: 4,
                 }
             ]
         };
-    }, [vizType, reportData]);
+    }, [vizType, reportData, accent, sliceBorder]);
 
     const departmentsByYearsBarData = useMemo(() => {
 
@@ -440,8 +444,8 @@ const AnalyticsPage = () => {
                 {
                     label: 'Количество материалов',
                     data: dataValues,
-                    backgroundColor: 'rgba(59, 130, 246, 0.75)',
-                    borderColor: '#1d4ed8',
+                    backgroundColor: accent.fill,
+                    borderColor: accent.stroke,
                     borderWidth: 1,
                     borderRadius: 4,
                     barPercentage: 0.6,
@@ -450,7 +454,7 @@ const AnalyticsPage = () => {
             ]
         };
 
-    }, [vizType, reportData, selectedFaculty]);
+    }, [vizType, reportData, selectedFaculty, accent, sliceBorder]);
 
     const authorsBarChartData = useMemo(() => {
 
@@ -463,8 +467,8 @@ const AnalyticsPage = () => {
                 {
                     label: 'Количество материалов',
                     data: reportData.map(a => a.materials_count),
-                    backgroundColor: 'rgba(59, 130, 246, 0.75)',
-                    borderColor: '#1d4ed8',
+                    backgroundColor: accent.fill,
+                    borderColor: accent.stroke,
                     borderWidth: 1,
                     borderRadius: 4,
                     maxBarThickness: 60,
@@ -472,7 +476,7 @@ const AnalyticsPage = () => {
             ]
         };
 
-    }, [vizType, reportData]);
+    }, [vizType, reportData, accent, sliceBorder]);
 
     const facultiesDynamicLineData = useMemo(() => {
 
@@ -531,18 +535,18 @@ const AnalyticsPage = () => {
             : 'Все факультеты';
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f8f9fa' }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: 'var(--surface-muted)' }}>
             <Header />
             <Box component="main" sx={{ p: 3, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
 
-                <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold', color: '#0056b3' }}>
+                <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold', color: 'var(--accent)' }}>
                     Аналитика
                 </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3, flexGrow: 1, alignItems: 'flex-start' }}>
 
                     <Box sx={{ flex: { xs: '1 1 auto', md: '0 0 320px' }, width: { md: 320 } }}>
-                        <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: '#fff' }}>
+                        <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, bgcolor: 'var(--surface)' }}>
                             <Typography variant="subtitle2" color="text.secondary" sx={{ fontWeight: 'bold', textTransform: 'uppercase', mb: 1.5, pl: 1 }}>
                                 Tип визуализации
                             </Typography>
@@ -556,10 +560,10 @@ const AnalyticsPage = () => {
                                             borderRadius: 1.5,
                                             mb: 0.5,
                                             '&.Mui-selected': {
-                                                bgcolor: '#e6f0fa',
-                                                color: '#0056b3',
-                                                '&:hover': { bgcolor: '#d2e5f7' },
-                                                '& .MuiListItemIcon-root': { color: '#0056b3' }
+                                                bgcolor: 'var(--accent-soft)',
+                                                color: 'var(--accent)',
+                                                '&:hover': { bgcolor: 'var(--accent-soft-hover)' },
+                                                '& .MuiListItemIcon-root': { color: 'var(--accent)' }
                                             }
                                         }}
                                     >
@@ -578,7 +582,7 @@ const AnalyticsPage = () => {
 
                     <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', gap: 3, width: '100%' }}>
 
-                        <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 2, bgcolor: '#fff' }}>
+                        <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 2, bgcolor: 'var(--surface)' }}>
                             <Stack spacing={2}>
                                 <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
 
@@ -651,7 +655,7 @@ const AnalyticsPage = () => {
                                 )}
                             </Stack>
                         </Paper>
-                        <Paper variant="outlined" sx={{ p: 4, minHeight: '450px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', bgcolor: '#fff', borderRadius: 2, flexGrow: 1 }}>
+                        <Paper variant="outlined" sx={{ p: 4, minHeight: '450px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', bgcolor: 'var(--surface)', borderRadius: 2, flexGrow: 1 }}>
 
                             {error && (
                                 <Alert severity="error" sx={{ width: '100%', mb: 2 }}>
@@ -685,7 +689,7 @@ const AnalyticsPage = () => {
                             {!loading && !error && isGenerated && (
                                 <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                                     {!hasData ? (
-                                        <Box sx={{ textAlign: 'center', py: 4, width: '100%', bgcolor: '#fff3e0', borderRadius: 2, border: '1px solid #ffe0b2' }}>
+                                        <Box sx={{ textAlign: 'center', py: 4, width: '100%', bgcolor: 'var(--note)', borderRadius: 2, border: '1px solid var(--note-line)' }}>
                                             <Typography color="warning.main" sx={{ fontWeight: 500 }}>
                                                 За указанный период ({startYear} - {endYear} гг.) данных для анализа не найдено.
                                             </Typography>
@@ -694,7 +698,7 @@ const AnalyticsPage = () => {
                                         <>
                                             <Stack direction="row" spacing={1} alignItems="center" sx={{ alignSelf: 'flex-start', mb: 3 }}>
                                                 <CalendarMonthIcon color="primary" />
-                                                <Typography variant="h6" sx={{ fontWeight: '600', color: '#1a202c' }}>
+                                                <Typography variant="h6" sx={{ fontWeight: '600', color: 'var(--heading)' }}>
                                                     {vizOptions.find(o => o.id === vizType)?.label} ({startYear} - {endYear} гг.)
                                                     {isFacultyFilterVisible && selectedFaculty && selectedFaculty.id !== 'all' && ` - ${selectedFaculty.name}`}
                                                 </Typography>
@@ -752,10 +756,10 @@ const AnalyticsPage = () => {
                                                 onClick={handleExportImage}
                                                 sx={{
                                                     textTransform: 'none',
-                                                    bgcolor: '#2b579a',
+                                                    bgcolor: 'var(--accent)',
                                                     px: 4,
                                                     borderRadius: 2,
-                                                    '&:hover': { bgcolor: '#1e3f72' }
+                                                    '&:hover': { bgcolor: 'var(--accent-hover)' }
                                                 }}
                                             >
                                                 PNG

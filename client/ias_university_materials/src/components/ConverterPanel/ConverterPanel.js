@@ -25,7 +25,7 @@ const ConverterSwarmTable = ({ swarm, running }) => {
     return (
         <Box sx={{ mb: 2 }}>
             <Box display="flex" alignItems="center" gap={1} mb={1} flexWrap="wrap">
-                <HubIcon fontSize="small" sx={{ color: '#0056b3' }} />
+                <HubIcon fontSize="small" sx={{ color: 'var(--accent)' }} />
                 <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: 'text.secondary' }}>
                     Рой агентов конвертации — {running ? 'работает' : 'завершён'}
                 </Typography>
@@ -35,7 +35,7 @@ const ConverterSwarmTable = ({ swarm, running }) => {
             </Box>
             <TableContainer sx={{ border: '1px solid #e0e0e0', borderRadius: '8px' }}>
                 <Table size="small">
-                    <TableHead sx={{ bgcolor: '#f8f9fa' }}>
+                    <TableHead sx={{ bgcolor: 'var(--surface-muted)' }}>
                         <TableRow>
                             <TableCell sx={{ fontWeight: 'bold' }}>Агент</TableCell>
                             <TableCell sx={{ fontWeight: 'bold' }}>Раздел</TableCell>
@@ -199,7 +199,7 @@ const ConverterPanel = ({ onNotify }) => {
         <Paper elevation={2} sx={{ p: 3, mb: 4, borderRadius: '12px' }}>
             <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3 }}>
                 <Box sx={{ flex: { xs: '1 1 auto', md: '0 0 33%' }, display: 'flex', flexDirection: 'column' }}>
-                    <Typography variant="h6" sx={{ color: '#0056b3', fontWeight: 'bold', mb: 1 }}>
+                    <Typography variant="h6" sx={{ color: 'var(--accent)', fontWeight: 'bold', mb: 1 }}>
                         Конвертация документов
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
@@ -210,7 +210,7 @@ const ConverterPanel = ({ onNotify }) => {
                             variant="contained"
                             onClick={handleStartSelected}
                             disabled={actionLoading || running || !!unavailable || selected.length === 0}
-                            sx={{ ...actionButtonSx, bgcolor: '#0056b3' }}
+                            sx={{ ...actionButtonSx, bgcolor: 'var(--accent)' }}
                         >
                             {actionLoading ? 'Запуск...' : 'Конвертировать выбранное'}
                         </Button>
@@ -218,7 +218,7 @@ const ConverterPanel = ({ onNotify }) => {
                             variant="contained"
                             onClick={() => handleStart(null)}
                             disabled={actionLoading || running || !!unavailable}
-                            sx={{ ...actionButtonSx, bgcolor: '#0056b3' }}
+                            sx={{ ...actionButtonSx, bgcolor: 'var(--accent)' }}
                         >
                             {actionLoading ? 'Запуск...' : 'Конвертировать всё'}
                         </Button>
@@ -275,7 +275,7 @@ const ConverterPanel = ({ onNotify }) => {
 
                 <Box sx={{ flex: '1 1 auto', minWidth: 0 }}>
                     <Box display="flex" alignItems="center" gap={1} mb={1} flexWrap="wrap">
-                        <TransformIcon fontSize="small" sx={{ color: '#0056b3' }} />
+                        <TransformIcon fontSize="small" sx={{ color: 'var(--accent)' }} />
                         <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: 'text.secondary' }}>
                             Статус конвертации
                         </Typography>
@@ -313,7 +313,7 @@ const ConverterPanel = ({ onNotify }) => {
 
                     <TableContainer sx={{ border: '1px solid #e0e0e0', borderRadius: '8px' }}>
                         <Table size="small">
-                            <TableHead sx={{ bgcolor: '#f8f9fa' }}>
+                            <TableHead sx={{ bgcolor: 'var(--surface-muted)' }}>
                                 <TableRow>
                                     <TableCell sx={{ fontWeight: 'bold' }}>Раздел</TableCell>
                                     <TableCell align="right" sx={{ fontWeight: 'bold' }}>Всего файлов</TableCell>

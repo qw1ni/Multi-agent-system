@@ -324,7 +324,7 @@ stop_all() {
     rm -f "$PIDS_FILE"
   fi
   # дочерние node/react-scripts
-  pkill -f "SidarenkoNA.PIR221.VKR.SourceCode/server" 2>/dev/null || true
+  pkill -f "Multi-agent-system/server" 2>/dev/null || true
   pkill -f "node --watch --watch-preserve-output --import dotenv/config src/server.js" 2>/dev/null || true
   pkill -f "ias_university_materials/node_modules/.bin/react-scripts" 2>/dev/null || true
   if docker ps --format '{{.Names}}' | grep -qx "$DB_CONTAINER"; then

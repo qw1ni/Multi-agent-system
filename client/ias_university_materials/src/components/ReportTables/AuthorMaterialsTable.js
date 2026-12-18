@@ -26,7 +26,7 @@ const AuthorMaterialsTable = ({ data }) => {
     return (
         <TableContainer component={Paper} variant="outlined" sx={{ mb: 3, boxShadow: 'none' }}>
             <Table sx={{ minWidth: 650, borderCollapse: 'collapse' }} aria-label="таблица материалов автора">
-                <TableHead sx={{ backgroundColor: '#f5f5f5' }}>
+                <TableHead sx={{ backgroundColor: 'var(--surface-muted)' }}>
                     <TableRow>
                         <TableCell align="center" sx={{ fontWeight: 'bold', width: '100px', border: '1px solid #e0e0e0' }}>Год</TableCell>
                         <TableCell align="center" sx={{ fontWeight: 'bold', width: '60px', border: '1px solid #e0e0e0' }}>№</TableCell>
@@ -49,7 +49,7 @@ const AuthorMaterialsTable = ({ data }) => {
                                             fontWeight: 'bold', 
                                             fontSize: '1rem',
                                             border: '1px solid #e0e0e0',
-                                            backgroundColor: '#fff',
+                                            backgroundColor: 'var(--surface)',
                                             pt: 2
                                         }}
                                     >
@@ -71,7 +71,7 @@ const AuthorMaterialsTable = ({ data }) => {
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         underline="hover"
-                                        sx={{ fontWeight: '500', display: 'block', mb: 0.5, color: '#1976d2' }}
+                                        sx={{ fontWeight: '500', display: 'block', mb: 0.5, color: 'var(--accent)' }}
                                     >
                                         {item.title}
                                     </Link>

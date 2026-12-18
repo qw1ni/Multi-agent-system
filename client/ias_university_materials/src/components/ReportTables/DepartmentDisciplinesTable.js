@@ -40,7 +40,7 @@ const DepartmentDisciplinesTable = ({ data, showReissueColumn = false }) => {
     return (
         <TableContainer component={Paper} variant="outlined">
             <Table sx={{ minWidth: 700 }} aria-label="department disciplines report table">
-                <TableHead sx={{ backgroundColor: '#f0f4f8' }}>
+                <TableHead sx={{ backgroundColor: 'var(--chip)' }}>
                     <TableRow>
                         <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>Дисциплина</TableCell>
 
@@ -68,7 +68,7 @@ const DepartmentDisciplinesTable = ({ data, showReissueColumn = false }) => {
                                         sx={{
                                             fontWeight: 'bold',
                                             verticalAlign: 'top',
-                                            backgroundColor: '#fafafa',
+                                            backgroundColor: 'var(--surface-muted)',
                                             borderRight: '1px solid rgba(224, 224, 224, 1)'
                                         }}
                                     >
@@ -83,7 +83,7 @@ const DepartmentDisciplinesTable = ({ data, showReissueColumn = false }) => {
                                                     align="center"
                                                     sx={{
                                                         verticalAlign: 'middle',
-                                                        backgroundColor: rowGroup.materials[0].needsReissue ? '#fff5f5' : 'inherit'
+                                                        backgroundColor: rowGroup.materials[0].needsReissue ? 'var(--danger-soft)' : 'inherit'
                                                     }}
                                                 >
                                                     {rowGroup.materials[0].needsReissue ? (
@@ -182,7 +182,7 @@ const DepartmentDisciplinesTable = ({ data, showReissueColumn = false }) => {
                                                 align="center"
                                                 sx={{
                                                     verticalAlign: 'middle',
-                                                    backgroundColor: material.needsReissue ? '#fff5f5' : 'inherit'
+                                                    backgroundColor: material.needsReissue ? 'var(--danger-soft)' : 'inherit'
                                                 }}
                                             >
                                                 {material.needsReissue ? (

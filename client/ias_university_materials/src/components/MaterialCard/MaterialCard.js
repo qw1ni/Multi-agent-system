@@ -20,7 +20,7 @@ const MaterialCard = ({ material }) => {
           variant="h6"
           component="h3"
           sx={{
-            color: '#0056b3',
+            color: 'var(--accent)',
             fontWeight: 'bold',
             fontSize: '1.1rem',
             lineHeight: 1.3,

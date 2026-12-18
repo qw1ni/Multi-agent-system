@@ -1,5 +1,6 @@
 import React from 'react';
 import { Bar } from 'react-chartjs-2';
+import { cssVar, useColorMode } from '../../styles/ColorMode';
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -20,6 +21,11 @@ ChartJS.register(
 );
 
 const BarChart = ({ chartData, title }) => {
+    const { mode } = useColorMode();
+    const ink = cssVar('--heading', '#111827');
+    const muted = cssVar('--muted', '#4b5563');
+    const line = cssVar('--line', '#e0e0e0');
+    const surface = cssVar('--surface', '#ffffff');
 
     const calculateLeftPadding = (labels, data) => {
         const canvas = document.createElement('canvas');
@@ -76,7 +82,7 @@ const BarChart = ({ chartData, title }) => {
         beforeDraw: (chart) => {
             const { ctx, width, height } = chart;
             ctx.save();
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = surface;
             ctx.fillRect(0, 0, width, height);
             ctx.restore();
         }
@@ -95,7 +101,7 @@ const BarChart = ({ chartData, title }) => {
                 const xPosition = bar.x + 8;
 
                 ctx.save();
-                ctx.fillStyle = '#333333';
+                ctx.fillStyle = ink;
                 ctx.font = 'bold 12px Roboto, sans-serif';
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
@@ -123,7 +129,7 @@ const BarChart = ({ chartData, title }) => {
                 ctx.save();
 
                 if (value === null) {
-                    ctx.fillStyle = '#111827';
+                    ctx.fillStyle = ink;
                     ctx.font = 'bold 16px Roboto, sans-serif';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'middle';
@@ -135,14 +141,14 @@ const BarChart = ({ chartData, title }) => {
                         const midY = (yPosition + prevY) / 2;
 
                         ctx.beginPath();
-                        ctx.strokeStyle = '#000000';
+                        ctx.strokeStyle = line;
                         ctx.lineWidth = 1.5;
                         ctx.moveTo(10, midY);
                         ctx.lineTo(right, midY);
                         ctx.stroke();
                     }
                 } else {
-                    ctx.fillStyle = '#4b5563';
+                    ctx.fillStyle = muted;
                     ctx.font = '15px Roboto, sans-serif';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'middle';
@@ -171,7 +177,7 @@ const BarChart = ({ chartData, title }) => {
                 display: !!title,
                 text: title,
                 align: 'start',
-                color: '#111827',
+                color: ink,
                 font: {
                     size: 18,
                     weight: 'bold'
@@ -193,8 +199,8 @@ const BarChart = ({ chartData, title }) => {
         scales: {
             x: {
                 beginAtZero: true,
-                grid: { color: '#e0e0e0' },
-                ticks: { color: '#555' }
+                grid: { color: line },
+                ticks: { color: muted }
             },
             y: {
                 grid: { display: false },
@@ -216,6 +222,7 @@ const BarChart = ({ chartData, title }) => {
     return (
         <div style={{ height: `${calculatedHeight}px`, width: '100%', minHeight: '500px' }}>
             <Bar
+                key={mode}
                 data={chartData}
                 options={options}
                 plugins={[whiteBackgroundPlugin, columnValuesPlugin, groupedLayoutPlugin]}

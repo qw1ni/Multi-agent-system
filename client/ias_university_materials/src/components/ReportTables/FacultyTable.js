@@ -24,7 +24,7 @@ const FacultyTable = ({ data, startYear, endYear }) => {
     <TableContainer component={Paper} variant="outlined">
       <Table size="small">
         <TableHead>
-          <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+          <TableRow sx={{ backgroundColor: 'var(--surface-muted)' }}>
             <TableCell sx={{ fontWeight: 'bold' }}>Наименование факультета</TableCell>
             {years.map(year => (
               <TableCell key={year} align="center" sx={{ fontWeight: 'bold' }}>
@@ -45,7 +45,7 @@ const FacultyTable = ({ data, startYear, endYear }) => {
                 key={index} 
                 hover={!isTotalRow}
                 sx={{ 
-                  backgroundColor: isTotalRow ? '#fafafa' : 'inherit',
+                  backgroundColor: isTotalRow ? 'var(--surface-muted)' : 'inherit',
                   '& td': { fontWeight: isTotalRow ? 'bold' : 'inherit' }
                 }}
               >
@@ -60,7 +60,7 @@ const FacultyTable = ({ data, startYear, endYear }) => {
                 <TableCell 
                   align="center" 
                   sx={{ 
-                    backgroundColor: isTotalRow ? '#bbdefb' : '#faffff',
+                    backgroundColor: isTotalRow ? 'var(--accent-soft)' : 'var(--surface)',
                     fontWeight: 'bold' 
                   }}
                 >

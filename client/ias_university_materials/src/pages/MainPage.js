@@ -57,7 +57,7 @@ const MainPage = () => {
     }
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: '#f4f6f8' }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', bgcolor: 'var(--page)' }}>
             <Header />
 
             <Container component="main" maxWidth="lg" sx={{ mt: 4, mb: 4, flexGrow: 1 }}>
@@ -79,7 +79,7 @@ const MainPage = () => {
 
                         <Box sx={{
                             p: 2,
-                            bgcolor: '#f8f9fa',
+                            bgcolor: 'var(--surface-muted)',
                             border: '1px solid #dee2e6',
                             borderRadius: 2,
                             textAlign: 'center',
@@ -96,7 +96,7 @@ const MainPage = () => {
 
                         <Box sx={{
                             p: 2,
-                            bgcolor: '#f8f9fa',
+                            bgcolor: 'var(--surface-muted)',
                             border: '1px solid #dee2e6',
                             borderRadius: 2,
                             textAlign: 'center',
@@ -113,7 +113,7 @@ const MainPage = () => {
 
                         <Box sx={{
                             p: 2,
-                            bgcolor: '#f8f9fa',
+                            bgcolor: 'var(--surface-muted)',
                             border: '1px solid #dee2e6',
                             borderRadius: 2,
                             textAlign: 'center',
@@ -130,7 +130,7 @@ const MainPage = () => {
 
                         <Box sx={{
                             p: 2,
-                            bgcolor: '#f8f9fa',
+                            bgcolor: 'var(--surface-muted)',
                             border: '1px solid #dee2e6',
                             borderRadius: 2,
                             textAlign: 'center',

@@ -2,11 +2,14 @@ import React from 'react';
 import { Container, Box, Typography, Button, Paper } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import SearchOffIcon from '@mui/icons-material/SearchOff';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
 
 const NotFoundPage = () => {
     const navigate = useNavigate();
 
     return (
+        <>
+        <Box sx={{ position: 'fixed', top: 12, right: 12 }}><ThemeToggle /></Box>
         <Container maxWidth="md">
             <Box
                 sx={{
@@ -24,7 +27,7 @@ const NotFoundPage = () => {
                     sx={{
                         p: 5,
                         borderRadius: '16px',
-                        bgcolor: '#fff',
+                        bgcolor: 'var(--surface)',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
@@ -36,7 +39,7 @@ const NotFoundPage = () => {
                             width: '80px',
                             height: '80px',
                             borderRadius: '50%',
-                            bgcolor: '#f8f9fa',
+                            bgcolor: 'var(--surface-muted)',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -62,14 +65,14 @@ const NotFoundPage = () => {
                         variant="contained"
                         onClick={() => navigate('/')}
                         sx={{
-                            bgcolor: '#0056b3',
+                            bgcolor: 'var(--accent)',
                             px: 4,
                             py: 1,
                             borderRadius: '10px',
                             textTransform: 'none',
                             fontWeight: 'bold',
                             boxShadow: 'none',
-                            '&:hover': { bgcolor: '#004494', boxShadow: 'none' },
+                            '&:hover': { bgcolor: 'var(--accent-hover)', boxShadow: 'none' },
                         }}
                     >
                         Вернуться на главную
@@ -77,6 +80,7 @@ const NotFoundPage = () => {
                 </Paper>
             </Box>
         </Container>
+        </>
     );
 };
 

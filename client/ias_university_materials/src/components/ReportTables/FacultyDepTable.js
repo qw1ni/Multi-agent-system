@@ -24,7 +24,7 @@ const FacultyDepTable = ({ data, startYear, endYear }) => {
     <TableContainer component={Paper} variant="outlined" sx={{ mb: 4 }}>
       <Table size="small" aria-label="отчет по кафедрам">
         <TableHead>
-          <TableRow sx={{ backgroundColor: '#eeeeee' }}>
+          <TableRow sx={{ backgroundColor: 'var(--surface-muted)' }}>
             <TableCell sx={{ fontWeight: 'bold', borderRight: '1px solid rgba(224, 224, 224, 1)' }}>
               Факультет
             </TableCell>
@@ -53,7 +53,7 @@ const FacultyDepTable = ({ data, startYear, endYear }) => {
                         verticalAlign: 'top', 
                         fontWeight: 'bold',
                         borderRight: '1px solid rgba(224, 224, 224, 1)',
-                        backgroundColor: '#fafafa'
+                        backgroundColor: 'var(--surface-muted)'
                       }}
                     >
                       {faculty.name}
@@ -67,12 +67,12 @@ const FacultyDepTable = ({ data, startYear, endYear }) => {
                       {dep[year] || 0}
                     </TableCell>
                   ))}
-                  <TableCell align="center" sx={{ fontWeight: 500, backgroundColor: '#faffff' }}>
+                  <TableCell align="center" sx={{ fontWeight: 500, backgroundColor: 'var(--surface)' }}>
                     {dep.total}
                   </TableCell>
                 </TableRow>
               ))}
-              <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+              <TableRow sx={{ backgroundColor: 'var(--surface-muted)' }}>
                 <TableCell sx={{ fontWeight: 'bold', fontStyle: 'italic' }}>
                   ИТОГО по факультету:
                 </TableCell>

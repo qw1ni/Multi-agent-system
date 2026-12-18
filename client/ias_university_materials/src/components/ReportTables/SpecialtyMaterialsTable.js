@@ -35,12 +35,12 @@ const SpecialtyMaterialsTable = ({ data }) => {
 
     return (
         <Box sx={{ mt: 2 }}>
-            <Paper variant="outlined" sx={{ p: 2, mb: 3, backgroundColor: '#f5f7fa' }}>
+            <Paper variant="outlined" sx={{ p: 2, mb: 3, backgroundColor: 'var(--surface-muted)' }}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }}>
-                    Шифр специальности: <span style={{ color: '#1976d2' }}>{report.specCode}</span>
+                    Шифр специальности: <span style={{ color: 'var(--accent)' }}>{report.specCode}</span>
                 </Typography>
                 <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }}>
-                    Название направления: <span style={{ color: '#1976d2' }}>{report.specName}</span>
+                    Название направления: <span style={{ color: 'var(--accent)' }}>{report.specName}</span>
                 </Typography>
                 <Typography variant="body2" color="textSecondary" sx={{ mt: 0.5 }}>
                     Всего найдено материалов: {report.totalMaterials}
@@ -49,7 +49,7 @@ const SpecialtyMaterialsTable = ({ data }) => {
 
             <TableContainer component={Paper} variant="outlined">
                 <Table sx={{ minWidth: 650 }} aria-label="specialty materials table">
-                    <TableHead sx={{ backgroundColor: '#f0f4f8' }}>
+                    <TableHead sx={{ backgroundColor: 'var(--chip)' }}>
                         <TableRow>
                             <TableCell align="center" sx={{ fontWeight: 'bold', width: '60px' }}>№ п/п</TableCell>
                             <TableCell sx={{ fontWeight: 'bold' }}>Наименование учебно-методического материала / Авторы</TableCell>

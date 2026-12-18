@@ -1,0 +1,15 @@
+.git
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+.run_logs
+.run_pids
+coursework
+university_library_db.sql
+doc_converter/data.zip
+client/ias_university_materials/.env
+client/ias_university_materials/build
+ai_service/models/ms_cache
+ai_service/models/paraphrase-multilingual-MiniLM-L12-v2

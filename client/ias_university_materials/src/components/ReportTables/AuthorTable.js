@@ -19,7 +19,7 @@ const AuthorTable = ({ data }) => {
     <TableContainer component={Paper} variant="outlined">
       <Table size="small">
         <TableHead>
-          <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+          <TableRow sx={{ backgroundColor: 'var(--surface-muted)' }}>
             <TableCell sx={{ fontWeight: 'bold', width: '70px' }} align="center">№</TableCell>
             <TableCell sx={{ fontWeight: 'bold' }}>ФИО Автора</TableCell>
             <TableCell sx={{ fontWeight: 'bold' }} align="center">Количество материалов</TableCell>

@@ -1,6 +1,7 @@
 import prisma from './prisma/prisma-client.js';
 import { Material } from '../entities/Material.js';
 import { getMaterialsWithPag } from '../use-cases/materialUseCases.js';
+import { queryStems } from '../utils/ruStem.js';
 
 export const materialRepository = {
     async getAll() {
@@ -221,24 +222,18 @@ export const materialRepository = {
     },
 
     async searchMaterialsByTitle(query, limit = 30) {
+        const stems = queryStems(query);
+        const words = stems.length ? stems : [String(query || '').trim()];
         return await prisma.materials.findMany({
             where: {
-                OR: [
-                    {
-                        title: {
-                            contains: query,
-                            mode: 'insensitive'
-                        }
-                    },
-                    {
-                        alternative_title: {
-                            contains: query,
-                            mode: 'insensitive'
-                        }
-                    }
-                ]
+                AND: words.map((stem) => ({
+                    OR: [
+                        { title: { contains: stem, mode: 'insensitive' } },
+                        { alternative_title: { contains: stem, mode: 'insensitive' } },
+                    ],
+                })),
             },
-            take: limit
+            take: limit,
         });
     }
 };

@@ -22,6 +22,7 @@ import userService from '../services/userService';
 import facultyService from '../services/facultyService';
 import departmentService from '../services/departmentService';
 import adminService from '../services/adminService';
+import { socketUrl } from '../services/axiosInstance';
 
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
@@ -152,7 +153,7 @@ const AdminPage = () => {
     }, []);
 
     useEffect(() => {
-        socketRef.current = io(process.env.REACT_APP_SOCKET_URL);
+        socketRef.current = io(socketUrl);
 
         socketRef.current.on('connect', () => {
             console.log('Успешное WebSocket подключение к комнате логов');
@@ -293,13 +294,9 @@ const AdminPage = () => {
 
     useEffect(() => {
         refreshParserStatus();
-    }, [refreshParserStatus]);
-
-    useEffect(() => {
-        if (!parserRunning) return undefined;
         const timer = setInterval(refreshParserStatus, 2000);
         return () => clearInterval(timer);
-    }, [parserRunning, refreshParserStatus]);
+    }, [refreshParserStatus]);
 
     const allSectionsSelected = downloadSections.every((s) => selectedSections.includes(s.id));
     const parseScopeLabel = allSectionsSelected || selectedSections.length === 0
@@ -516,7 +513,7 @@ const AdminPage = () => {
             case 'ERROR': return '#ff6b6b';
             case 'WARNING': return '#ffd166';
             case 'SUCCESS': return '#06d6a0';
-            default: return '#e0e0e0';
+            default: return 'var(--line)';
         }
     };
 
@@ -542,7 +539,7 @@ const AdminPage = () => {
                     )}
 
                     <Box display="flex" justifyContent="space-between" alignItems="center" mb={2} borderBottom="2px solid #e0e0e0" pb={2} flexWrap="wrap" gap={2}>
-                        <Typography variant="h5" sx={{ color: '#0056b3', fontWeight: 'bold' }}>
+                        <Typography variant="h5" sx={{ color: 'var(--accent)', fontWeight: 'bold' }}>
                             Управление пользователями
                         </Typography>
 
@@ -552,7 +549,7 @@ const AdminPage = () => {
                             placeholder="Поиск по ФИО, логину, email..."
                             value={search}
                             onChange={handleSearchChange}
-                            sx={{ width: '350px', bgcolor: '#fff' }}
+                            sx={{ width: '350px', bgcolor: 'var(--surface)' }}
                             InputProps={{
                                 startAdornment: (
                                     <InputAdornment position="start">
@@ -578,7 +575,7 @@ const AdminPage = () => {
                         <Button
                             variant="contained"
                             onClick={() => navigate('/registration')}
-                            sx={{ bgcolor: '#0056b3', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: '#004494' } }}
+                            sx={{ bgcolor: 'var(--accent)', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'var(--accent-hover)' } }}
                         >
                             Добавить пользователя
                         </Button>
@@ -586,7 +583,7 @@ const AdminPage = () => {
 
                     <TableContainer>
                         <Table size="small">
-                            <TableHead sx={{ bgcolor: '#f8f9fa' }}>
+                            <TableHead sx={{ bgcolor: 'var(--surface-muted)' }}>
                                 <TableRow>
                                     <TableCell width="50px" />
                                     <TableCell align="center" sx={{ fontWeight: 'bold' }}>№</TableCell>
@@ -652,7 +649,7 @@ const AdminPage = () => {
                                 justifyContent: 'center'
                             }}
                         >
-                            <Typography variant="h6" sx={{ color: '#0056b3', fontWeight: 'bold', mb: 1 }}>
+                            <Typography variant="h6" sx={{ color: 'var(--accent)', fontWeight: 'bold', mb: 1 }}>
                                 Парсер материалов
                             </Typography>
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -660,7 +657,7 @@ const AdminPage = () => {
                                     variant="contained"
                                     onClick={() => handleStartParser('incremental')}
                                     disabled={parserLoading || parserRunning || downloadLoading || selectedSections.length === 0}
-                                    sx={{ ...actionButtonSx, bgcolor: '#0056b3' }}
+                                    sx={{ ...actionButtonSx, bgcolor: 'var(--accent)' }}
                                 >
                                     {parserLoading ? 'Запуск...' : `Парсинг новых материалов${parseScopeLabel}`}
                                 </Button>
@@ -668,7 +665,7 @@ const AdminPage = () => {
                                     variant="contained"
                                     onClick={() => handleStartParser('full')}
                                     disabled={parserLoading || parserRunning || downloadLoading || selectedSections.length === 0}
-                                    sx={{ ...actionButtonSx, bgcolor: '#0056b3' }}
+                                    sx={{ ...actionButtonSx, bgcolor: 'var(--accent)' }}
                                 >
                                     {parserLoading ? 'Запуск...' : `Парсинг с нуля${parseScopeLabel}`}
                                 </Button>
@@ -749,7 +746,7 @@ const AdminPage = () => {
 
                         <Box sx={{ flex: '1 1 auto', minWidth: 0 }}>
                             <Box display="flex" alignItems="center" gap={1} mb={1}>
-                                <TerminalIcon fontSize="small" sx={{ color: '#0056b3' }} />
+                                <TerminalIcon fontSize="small" sx={{ color: 'var(--accent)' }} />
                                 <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: 'text.secondary' }}>
                                     Консоль мониторинга
                                 </Typography>
@@ -782,7 +779,7 @@ const AdminPage = () => {
                                         </Typography>
                                     ))
                                 ) : (
-                                    <Typography variant="caption" sx={{ color: '#666', fontStyle: 'italic' }}>
+                                    <Typography variant="caption" sx={{ color: 'var(--muted)', fontStyle: 'italic' }}>
                                         Ожидание запуска или системных логов...
                                     </Typography>
                                 )}
@@ -811,7 +808,7 @@ const AdminPage = () => {
                                 justifyContent: 'center'
                             }}
                         >
-                            <Typography variant="h6" sx={{ color: '#0056b3', fontWeight: 'bold', mb: 1 }}>
+                            <Typography variant="h6" sx={{ color: 'var(--accent)', fontWeight: 'bold', mb: 1 }}>
                                 Добавление дисциплин в систему
                             </Typography>
                             <Box>
@@ -819,7 +816,7 @@ const AdminPage = () => {
                                     variant="contained"
                                     onClick={handleStartImportDisciplines}
                                     disabled={parserLoading}
-                                    sx={{ bgcolor: '#0056b3', textTransform: 'none', fontWeight: 'bold', px: 4 }}
+                                    sx={{ bgcolor: 'var(--accent)', textTransform: 'none', fontWeight: 'bold', px: 4 }}
                                 >
                                     {parserLoading ? 'Выполняется...' : 'Запуск импорта'}
                                 </Button>
@@ -829,8 +826,8 @@ const AdminPage = () => {
                 </Paper>
 
                 <Paper elevation={2} sx={{ p: 3, borderRadius: '12px' }}>
-                    <Typography variant="h6" sx={{ color: '#0056b3', fontWeight: 'bold', mb: 2 }}>Резервное копирование БД</Typography>
-                    <Button variant="contained" onClick={handleBackupDownload} disabled={backupLoading} startIcon={backupLoading ? <CircularProgress size={20} color="inherit" /> : <DownloadIcon />} sx={{ bgcolor: '#0056b3', mb: 2, textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: '#004494' } }}>
+                    <Typography variant="h6" sx={{ color: 'var(--accent)', fontWeight: 'bold', mb: 2 }}>Резервное копирование БД</Typography>
+                    <Button variant="contained" onClick={handleBackupDownload} disabled={backupLoading} startIcon={backupLoading ? <CircularProgress size={20} color="inherit" /> : <DownloadIcon />} sx={{ bgcolor: 'var(--accent)', mb: 2, textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'var(--accent-hover)' } }}>
                         {backupLoading ? 'Создание...' : 'Резервное копирование БД'}
                     </Button>
                 </Paper>

@@ -21,7 +21,11 @@ const MODE_LABEL = {
 
 const SwarmPanel = ({ swarm }) => {
     if (!swarm || !swarm.agents || swarm.agents.length === 0) {
-        return null;
+        return (
+            <Typography variant="caption" sx={{ display: 'block', mt: 1, color: 'text.secondary' }}>
+                Таблица агентов появится, когда страница получит статус роя.
+            </Typography>
+        );
     }
 
     const totals = swarm.totals || {};
@@ -32,7 +36,7 @@ const SwarmPanel = ({ swarm }) => {
     return (
         <Box sx={{ mt: 2 }}>
             <Box display="flex" alignItems="center" gap={1} mb={1} flexWrap="wrap">
-                <HubIcon fontSize="small" sx={{ color: '#0056b3' }} />
+                <HubIcon fontSize="small" sx={{ color: 'var(--accent)' }} />
                 <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: 'text.secondary' }}>
                     Рой агентов парсинга — {statusText}
                     {swarm.mode ? ` (${MODE_LABEL[swarm.mode] || swarm.mode})` : ''}
@@ -44,7 +48,7 @@ const SwarmPanel = ({ swarm }) => {
             {swarm.running && <LinearProgress sx={{ mb: 1, borderRadius: 1 }} />}
             <TableContainer sx={{ border: '1px solid #e0e0e0', borderRadius: '8px' }}>
                 <Table size="small">
-                    <TableHead sx={{ bgcolor: '#f8f9fa' }}>
+                    <TableHead sx={{ bgcolor: 'var(--surface-muted)' }}>
                         <TableRow>
                             <TableCell sx={{ fontWeight: 'bold' }}>Агент</TableCell>
                             <TableCell sx={{ fontWeight: 'bold' }}>Раздел</TableCell>

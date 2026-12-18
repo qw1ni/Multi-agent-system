@@ -329,7 +329,7 @@ const ReportsPage = () => {
                 color="primary"
                 startIcon={<WordIcon />}
                 onClick={() => handleExport('Word')}
-                sx={{ backgroundColor: '#2b579a' }}
+                sx={{ backgroundColor: 'var(--accent)' }}
             >
                 Экспорт в Word
             </Button>
@@ -366,11 +366,11 @@ const ReportsPage = () => {
                 p: 3,
                 flexGrow: 1
             }}>
-                <Typography variant="h4" gutterBottom sx={{ fontWeight: 'bold', color: '#1976d2' }}>
+                <Typography variant="h4" gutterBottom sx={{ fontWeight: 'bold', color: 'var(--accent)' }}>
                     Генерация отчетов
                 </Typography>
 
-                <Paper variant="outlined" sx={{ p: 3, mb: 4, backgroundColor: '#fcfcfc' }}>
+                <Paper variant="outlined" sx={{ p: 3, mb: 4, backgroundColor: 'var(--surface)' }}>
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} alignItems="flex-end">
 
                         <FormControl sx={{ minWidth: 300 }} size="small">
@@ -508,14 +508,14 @@ const ReportsPage = () => {
                     )}
 
                     {!loading && !error && !reportType && !reportData && (
-                        <Box sx={{ textAlign: 'center', py: 8, border: '1px dashed #ccc', borderRadius: 2, bgcolor: '#fafafa' }}>
+                        <Box sx={{ textAlign: 'center', py: 8, border: '1px dashed #ccc', borderRadius: 2, bgcolor: 'var(--surface-muted)' }}>
                             <Typography color="textSecondary">
                                 Выберите тип отчета и параметры для начала работы
                             </Typography>
                         </Box>
                     )}
                     {!loading && !error && reportType && !reportData && (
-                        <Box sx={{ textAlign: 'center', py: 8, border: '2px dashed #3f51b5', borderRadius: 2, bgcolor: '#f0f4f8' }}>
+                        <Box sx={{ textAlign: 'center', py: 8, border: '2px dashed var(--accent)', borderRadius: 2, bgcolor: 'var(--chip)' }}>
                             <Typography color="primary" sx={{ fontWeight: 500 }}>
                                 Параметры выбраны. Нажмите «Сформировать» для отображения таблицы
                             </Typography>
@@ -532,7 +532,7 @@ const ReportsPage = () => {
                     {!loading && !error && reportData && (
                         <Box>
                             {reportData.length === 0 ? (
-                                <Box sx={{ textAlign: 'center', py: 6, bgcolor: '#fff3e0', borderRadius: 2, border: '1px solid #ffe0b2' }}>
+                                <Box sx={{ textAlign: 'center', py: 6, bgcolor: 'var(--note)', borderRadius: 2, border: '1px solid var(--note-line)' }}>
                                     <Typography color="warning.main" sx={{ fontWeight: 500 }}>
                                         За указанный период {startYear} — {endYear} гг. материалов не найдено.
                                     </Typography>

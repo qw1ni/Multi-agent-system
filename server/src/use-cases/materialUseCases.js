@@ -3,6 +3,7 @@ import { ROLES } from "../config/roles.js";
 import { generateDepartmentMaterialsExcel } from '../services/excelService.js';
 import { generateDepartmentMaterialsWord } from '../services/wordService.js';
 import axios from 'axios';
+import { idsByDocumentType } from '../services/documentCard.js';
 
 export const getMaterialByIdUseCase = async (id, currentUser, repository) => {
   if (!id) {
@@ -37,7 +38,7 @@ export const getMaterialByIdUseCase = async (id, currentUser, repository) => {
 };
 
 export const getMaterialsWithPag = async (params, currentUser, repository) => {
-  const { page = 1, limit = 10, authorId, departmentId, facultyId, yearFrom, yearTo, materialIds } = params;
+  const { page = 1, limit = 10, authorId, departmentId, facultyId, yearFrom, yearTo, materialIds, documentType } = params;
 
   const safePage = Math.max(1, parseInt(page));
   const safeLimit = Math.max(1, Math.min(100, parseInt(limit)));
@@ -48,6 +49,22 @@ export const getMaterialsWithPag = async (params, currentUser, repository) => {
     parsedIds = Array.isArray(materialIds)
       ? materialIds.map(Number)
       : materialIds.split(',').map(Number);
+  }
+
+  if (documentType) {
+    const typeIds = idsByDocumentType(documentType);
+    if (parsedIds) {
+      const allowed = new Set(typeIds);
+      parsedIds = parsedIds.filter((id) => allowed.has(id));
+    } else {
+      parsedIds = typeIds;
+    }
+    if (!parsedIds.length) {
+      return {
+        items: [],
+        pagination: { total: 0, page: safePage, limit: safeLimit, totalPages: 0 },
+      };
+    }
   }
 
   let finalDepartmentId = departmentId ? Number(departmentId) : null;
